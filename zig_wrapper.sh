@@ -70,6 +70,10 @@ strip | *-strip)
 	*)                      ZIG_CMD=cc  ;;
 	esac
 
+	# i386 NetBSD: LLVM keeps only 4-byte stack alignment there, but NetBSD's libc
+	# stores SSE to the stack (arc4random from mkstemp segfaulted in GNU make).
+	case "${ZIG_TARGET:-}" in x86-netbsd*) set -- "$@" -mstackrealign ;; esac
+
 	if [ -n "${ZIG_TARGET:-}" ]; then
 		set -- "${ZIG_CMD}" --target="${ZIG_TARGET}" "$@"
 	else
