@@ -83,7 +83,7 @@ strip | *-strip)
 	fi
 
 	# i386 NetBSD LLVM keeps only 4-byte stack alignment there but NetBSD's libc stores SSE to the stack.
-	case "${ZIG_TARGET:-}" in x86-netbsd*) set -- "$@" -mstackrealign ;; esac
+	case "${ZIG_TARGET:-}" in x86-netbsd*) set -- "$@" -mstackrealign -mstack-alignment=16 ;; esac
 
 	if [ -n "${ZIG_TARGET:-}" ]; then
 		set -- "${ZIG_CMD}" --target="${ZIG_TARGET}" "$@"
