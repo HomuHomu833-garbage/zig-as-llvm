@@ -70,18 +70,6 @@ strip | *-strip)
 	*)                      ZIG_CMD=cc  ;;
 	esac
 
-	# Zig 0.18 dev has changed triple names.
-	if [ -n "${ZIG_TARGET:-}" ]; then
-		ZIG_TARGET=$(printf '%s\n' "${ZIG_TARGET}" | sed -E \
-			-e 's/^aarch64_be-/aarch64be-/' \
-			-e 's/-(linux)-(gnu|musl)eabihf/-\1-\2/' \
-			-e 's/-(linux)-(gnu|musl)eabi/-\1-\2sf/' \
-			-e 's/-(linux)-(gnu|musl)abi64/-\1-\2/' \
-			-e 's/-(linux)-(gnu|musl)abin32/-\1-\2n32/' \
-			-e 's/-(netbsd|openbsd|freebsd)-eabihf$/-\1-none/' \
-			-e 's/-(netbsd|openbsd|freebsd)-eabi$/-\1-sf/')
-	fi
-
 	# i386 NetBSD LLVM keeps only 4-byte stack alignment there but NetBSD's libc stores SSE to the stack.
 	case "${ZIG_TARGET:-}" in x86-netbsd*) set -- "$@" -mstackrealign -mstack-alignment=16 ;; esac
 
